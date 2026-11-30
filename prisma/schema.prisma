@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// How a receipt's details were read.
+enum ExtractionMethod {
+  CLAUDE
+  TESSERACT
+  MANUAL
+}
+
+/// Where an item's product photo stands.
+enum ImageStatus {
+  PENDING
+  FOUND
+  NOT_FOUND
+  CUSTOM
+}
+
+model Receipt {
+  id            String           @id @default(cuid())
+  storeName     String
+  storeLocation String?
+  purchasedAt   DateTime
+  currency      String           @default("USD")
+  /// Money is stored in minor units (cents) to avoid floating-point rounding.
+  subtotalCents Int?
+  taxCents      Int?
+  totalCents    Int?
+  rawText       String           @default("")
+  extractedBy   ExtractionMethod @default(MANUAL)
+  image         ReceiptImage?
+  items         LineItem[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([storeName])
+  @@index([purchasedAt])
+}
+
+/// The scanned photo. Uploaded before the receipt is saved, so receiptId starts out empty.
+model ReceiptImage {
+  id        String   @id @default(cuid())
+  receiptId String?  @unique
+  receipt   Receipt? @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  data      Bytes
+  mimeType  String
+  createdAt DateTime @default(now())
+}
+
+model LineItem {
+  id             String      @id @default(cuid())
+  receiptId      String
+  receipt        Receipt     @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  position       Int
+  /// Exactly as printed, e.g. "GV WHL MLK GAL".
+  rawName        String
+  /// Readable name, e.g. "Great Value Whole Milk, 1 Gallon".
+  name           String
+  brand          String?
+  category       String?
+  quantity       Float       @default(1)
+  unitPriceCents Int?
+  priceCents     Int
+  /// UPC / EAN / store item number printed next to the item.
+  code           String?
+  imageStatus    ImageStatus @default(PENDING)
+  imageUrl       String?
+  productTitle   String?
+  customImage    Bytes?
+  createdAt      DateTime    @default(now())
+
+  @@index([receiptId])
+  @@index([name])
+  @@index([imageStatus])
+}
