@@ -40,8 +40,9 @@ async function ReceiptDetail({ params }: { params: PageProps<"/receipts/[id]">["
 
       <div className="flex flex-wrap items-center gap-4">
         <StoreBadge name={receipt.storeName} size={56} />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-semibold tracking-tight">{receipt.storeName}</h1>
+        {/* basis-56: when the title gets narrower than this, Edit/Delete wrap onto their own line. */}
+        <div className="min-w-0 flex-1 basis-56">
+          <h1 className="text-2xl font-semibold tracking-tight break-words">{receipt.storeName}</h1>
           <p className="text-sm text-muted-foreground">
             {formatDay(receipt.purchasedAt, "long")}
             {receipt.storeLocation && ` · ${receipt.storeLocation}`}
@@ -55,7 +56,8 @@ async function ReceiptDetail({ params }: { params: PageProps<"/receipts/[id]">["
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      {/* grid-cols-1 (minmax(0,1fr)) so long item names truncate instead of widening the page on phones. */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-4">
           <ul className="divide-y rounded-xl border bg-card">
             {receipt.items.map((item) => (

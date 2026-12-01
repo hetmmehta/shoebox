@@ -47,7 +47,7 @@ export function ReceiptForm({ initial, cancelHref }: { initial: ReceiptDraft; ca
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+    <form onSubmit={submit} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
       {draft.imageId && (
         <div className="lg:sticky lg:top-20 lg:self-start">
           <details className="group rounded-xl border bg-card" open>
@@ -84,7 +84,7 @@ export function ReceiptForm({ initial, cancelHref }: { initial: ReceiptDraft; ca
               </Badge>
             )}
           </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
+          <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Store" className="sm:col-span-2">
               <Input value={draft.storeName} onChange={(e) => set("storeName", e.target.value)} placeholder="e.g. Walmart" required />
             </Field>
@@ -105,8 +105,10 @@ export function ReceiptForm({ initial, cancelHref }: { initial: ReceiptDraft; ca
             {draft.items.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">No items yet.</p>}
             <ul className="divide-y">
               {draft.items.map((item, index) => (
-                <li key={keys[index]} className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 py-3">
-                  <div className="min-w-0 space-y-1">
+                // Phones: the name gets the full first line; price sits beside qty/category below it.
+                // Wider screens: name and price share the first line.
+                <li key={keys[index]} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 py-3">
+                  <div className="col-span-2 min-w-0 space-y-1 sm:col-span-1">
                     <Input
                       value={item.name}
                       onChange={(e) => setItem(index, { name: e.target.value })}
@@ -118,7 +120,7 @@ export function ReceiptForm({ initial, cancelHref }: { initial: ReceiptDraft; ca
                       <p className="truncate px-1 font-mono text-xs text-muted-foreground">Printed: {item.rawName}</p>
                     )}
                   </div>
-                  <div className="flex items-start gap-1">
+                  <div className="col-start-2 row-start-2 flex items-start gap-1 sm:row-start-1">
                     <MoneyInput
                       cents={item.priceCents}
                       onChange={(cents) => setItem(index, { priceCents: cents ?? 0 })}
@@ -129,7 +131,7 @@ export function ReceiptForm({ initial, cancelHref }: { initial: ReceiptDraft; ca
                       <Trash2 />
                     </Button>
                   </div>
-                  <div className="col-span-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  <div className="col-start-1 row-start-2 flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground sm:col-span-2">
                     <label className="flex items-center gap-1.5">
                       Qty
                       <Input
@@ -138,21 +140,21 @@ export function ReceiptForm({ initial, cancelHref }: { initial: ReceiptDraft; ca
                         step="any"
                         value={item.quantity}
                         onChange={(e) => setItem(index, { quantity: Number(e.target.value) || 1 })}
-                        className="h-7 w-16"
+                        className="h-7 w-14 sm:w-16"
                       />
                     </label>
                     <select
                       aria-label="Category"
                       value={item.category ?? ""}
                       onChange={(e) => setItem(index, { category: e.target.value || null })}
-                      className="h-7 rounded-md border border-input bg-background px-1.5 text-sm dark:bg-input/30"
+                      className="h-7 max-w-full min-w-0 rounded-md border border-input bg-background px-1.5 text-sm dark:bg-input/30"
                     >
                       <option value="">No category</option>
                       {CATEGORIES.map((c) => (
                         <option key={c}>{c}</option>
                       ))}
                     </select>
-                    {item.code && <span className="font-mono text-xs">#{item.code}</span>}
+                    {item.code && <span className="font-mono text-xs break-all">#{item.code}</span>}
                   </div>
                 </li>
               ))}

@@ -9,7 +9,7 @@ import { DATE_RANGES, ITEM_SORTS, type Filters } from "@/lib/filters";
 import { cn } from "@/lib/utils";
 
 const selectClass =
-  "h-9 rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30";
+  "h-9 w-full min-w-0 rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30 sm:w-auto";
 
 /** Search box plus store, date and sort filters. Everything lives in the URL. */
 export function FilterBar({
@@ -70,7 +70,8 @@ export function FilterBar({
           <div className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin rounded-full border-2 border-muted-foreground/30 border-t-muted-foreground" />
         )}
       </div>
-      <div className={cn("flex flex-wrap items-center gap-2", pending && "opacity-70")}>
+      {/* Phones: an even two-column grid. Wider screens: one row. */}
+      <div className={cn("grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap", pending && "opacity-70")}>
         <select
           aria-label="Store"
           className={selectClass}
@@ -97,11 +98,11 @@ export function FilterBar({
           ))}
         </select>
         {filters.range === "custom" && (
-          <>
+          <div className="col-span-2 flex items-center gap-2">
             <Input
               type="date"
               aria-label="From"
-              className="h-9 w-auto"
+              className="h-9 min-w-0 flex-1 sm:w-auto sm:flex-none"
               defaultValue={filters.from ?? ""}
               onChange={(e) => update({ from: e.target.value || null })}
             />
@@ -109,11 +110,11 @@ export function FilterBar({
             <Input
               type="date"
               aria-label="To"
-              className="h-9 w-auto"
+              className="h-9 min-w-0 flex-1 sm:w-auto sm:flex-none"
               defaultValue={filters.to ?? ""}
               onChange={(e) => update({ to: e.target.value || null })}
             />
-          </>
+          </div>
         )}
         {showSort && (
           <select
@@ -133,6 +134,7 @@ export function FilterBar({
           <Button
             variant="ghost"
             size="sm"
+            className="justify-self-start"
             onClick={() => {
               setQ("");
               update({ q: "", store: null, range: "any", from: null, to: null });

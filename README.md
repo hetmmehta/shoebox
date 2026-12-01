@@ -37,12 +37,14 @@ The stores below are made up. The screenshots are from the running app: the revi
 
 ![Receipt list grouped by month with monthly totals](docs/screenshots/receipts.png)
 
-**5. On a phone.** "Take photo" opens the rear camera.
+**5. On a phone.** Every screen works from 320px phones up to desktop. "Take photo" opens the rear camera.
 
 <p>
-  <img src="docs/screenshots/mobile-scan.png" alt="Scan screen on a phone" width="300">
+  <img src="docs/screenshots/mobile-scan.png" alt="Scan screen on a phone" width="260">
   &nbsp;
-  <img src="docs/screenshots/mobile-items.png" alt="Item list on a phone" width="300">
+  <img src="docs/screenshots/mobile-items.png" alt="Item list on a phone" width="260">
+  &nbsp;
+  <img src="docs/screenshots/mobile-receipt.png" alt="A receipt on a phone" width="260">
 </p>
 
 ## Tech stack

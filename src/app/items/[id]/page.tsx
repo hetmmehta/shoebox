@@ -38,9 +38,9 @@ async function ItemDetail({ params }: { params: PageProps<"/items/[id]">["params
 
       <div className="flex flex-col items-center gap-4 text-center">
         <ProductThumb item={item} size={220} className="rounded-2xl" />
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">{item.name}</h1>
-          <p className="font-mono text-sm text-muted-foreground">{item.rawName}</p>
+        <div className="w-full min-w-0 space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight wrap-anywhere">{item.name}</h1>
+          <p className="font-mono text-sm text-muted-foreground wrap-anywhere">{item.rawName}</p>
         </div>
         <ItemPhotoActions id={item.id} hasImage={Boolean(item.imageUrl)} />
         {item.imageStatus === "FOUND" && (
@@ -62,9 +62,9 @@ async function ItemDetail({ params }: { params: PageProps<"/items/[id]">["params
         {item.brand && <Row label="Brand" value={item.brand} />}
         {item.category && <Row label="Category" value={item.category} />}
         {item.code && <Row label="Barcode / item #" value={item.code} mono />}
-        <Link href={`/receipts/${item.receipt.id}`} className="flex justify-between px-4 py-3 hover:bg-muted/50">
-          <dt className="text-muted-foreground">Bought at</dt>
-          <dd className="font-medium text-primary">
+        <Link href={`/receipts/${item.receipt.id}`} className="flex justify-between gap-4 px-4 py-3 hover:bg-muted/50">
+          <dt className="shrink-0 text-muted-foreground">Bought at</dt>
+          <dd className="text-right font-medium text-primary">
             {item.receipt.storeName}, {formatDay(item.receipt.purchasedAt)} →
           </dd>
         </Link>
@@ -76,8 +76,8 @@ async function ItemDetail({ params }: { params: PageProps<"/items/[id]">["params
           <ul className="divide-y rounded-xl border bg-card text-sm">
             {others.map((o) => (
               <li key={o.id}>
-                <Link href={`/items/${o.id}`} className="flex justify-between px-4 py-3 hover:bg-muted/50">
-                  <span>
+                <Link href={`/items/${o.id}`} className="flex justify-between gap-4 px-4 py-3 hover:bg-muted/50">
+                  <span className="min-w-0">
                     {o.receipt.storeName} <span className="text-muted-foreground">· {formatDay(o.receipt.purchasedAt)}</span>
                   </span>
                   <span className="tabular-nums">{formatMoney(o.priceCents, o.receipt.currency)}</span>
@@ -94,8 +94,8 @@ async function ItemDetail({ params }: { params: PageProps<"/items/[id]">["params
 function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="flex justify-between gap-4 px-4 py-3">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className={mono ? "font-mono" : "text-right"}>{value}</dd>
+      <dt className="shrink-0 text-muted-foreground">{label}</dt>
+      <dd className={mono ? "min-w-0 font-mono break-all" : "min-w-0 text-right break-words"}>{value}</dd>
     </div>
   );
 }
