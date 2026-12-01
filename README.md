@@ -2,6 +2,8 @@
 
 Scan your receipts and keep every bill in one place. Each item on a receipt becomes searchable, so "when did I buy that, where, and for how much?" takes one search. Where we can find one, each item gets a product photo.
 
+![A saved receipt: line items with product photos next to the original scan](docs/screenshots/receipt.png)
+
 ## Features
 
 - **Scan from your phone or computer.** Take a photo (opens the rear camera on phones) or upload or drag in an image.
@@ -12,6 +14,36 @@ Scan your receipts and keep every bill in one place. Each item on a receipt beco
 - **Filter** by store and date range (presets or custom), and **sort** by date, price or name. Filters live in the URL, so a filtered view can be bookmarked.
 - **Product photos** from Open Food Facts: an exact match when the receipt prints a barcode (Walmart, Target and others do), a best-effort name search otherwise. You can upload your own photo for any item.
 - **Price history.** Each item shows the other times you bought it.
+
+## Screenshots
+
+The stores below are made up. The screenshots are from the running app: the review screen comes from a real scan read by the free Tesseract fallback (no API key), and the product photos were found by the app's own Open Food Facts lookup.
+
+**1. Scan, then review.** The photo sits next to the editable results. Item names and prices can be fixed before saving.
+
+![Review screen: the scanned receipt beside the extracted store, date, items and totals](docs/screenshots/review.png)
+
+**2. Search everything you've bought.** Filter by store and date, and sort by date, price or name.
+
+![Item list across all receipts, with product photos](docs/screenshots/items.png)
+
+![Searching for "cheerios": three purchases and the total spent](docs/screenshots/search.png)
+
+**3. Item details and price history.**
+
+![An item's page: product photo, price, store and the other times it was bought](docs/screenshots/item.png)
+
+**4. Receipts, grouped by month.**
+
+![Receipt list grouped by month with monthly totals](docs/screenshots/receipts.png)
+
+**5. On a phone.** "Take photo" opens the rear camera.
+
+<p>
+  <img src="docs/screenshots/mobile-scan.png" alt="Scan screen on a phone" width="300">
+  &nbsp;
+  <img src="docs/screenshots/mobile-items.png" alt="Item list on a phone" width="300">
+</p>
 
 ## Tech stack
 
